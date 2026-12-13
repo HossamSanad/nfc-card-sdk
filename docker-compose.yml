@@ -1,0 +1,16 @@
+# Starts the verifier on http://localhost:8080 for local development.
+# From the Android emulator the same server is http://10.0.2.2:8080.
+services:
+  verifier:
+    build:
+      context: .
+      dockerfile: verifier/Dockerfile
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

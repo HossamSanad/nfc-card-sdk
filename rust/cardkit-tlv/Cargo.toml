@@ -1,0 +1,10 @@
+[package]
+name = "cardkit-tlv"
+description = "A strict, zero-copy BER-TLV decoder for smart card data"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,7 @@
+**/build/
+**/.gradle/
+**/.kotlin/
+rust/target/
+swift/
+.git/
+.idea/

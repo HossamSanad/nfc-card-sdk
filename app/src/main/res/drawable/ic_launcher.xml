@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A card with a chip, on the app's background colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="#0E1116" android:pathData="M0,0h48v48h-48z" />
+    <path android:fillColor="#161B22" android:strokeColor="#5EEAD4" android:strokeWidth="2"
+        android:pathData="M10,14h28a3,3 0,0 1,3 3v14a3,3 0,0 1,-3 3h-28a3,3 0,0 1,-3 -3v-14a3,3 0,0 1,3 -3z" />
+    <path android:fillColor="#FBBF24" android:pathData="M13,20h8v7h-8z" />
+</vector>

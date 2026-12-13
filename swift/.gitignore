@@ -1,0 +1,4 @@
+Generated/
+Sources/CardKitFFI/CardKitFFI.swift
+.build/
+.swiftpm/

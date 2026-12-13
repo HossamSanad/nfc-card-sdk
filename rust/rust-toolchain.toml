@@ -1,0 +1,12 @@
+# One compiler version for every developer and for CI, so builds and lints are reproducible.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+# Cross-compilation targets: Android (phones, and x86_64 emulators on CI) and Apple platforms.
+targets = [
+    "aarch64-linux-android",
+    "x86_64-linux-android",
+    "aarch64-apple-darwin",
+    "aarch64-apple-ios",
+    "aarch64-apple-ios-sim",
+]

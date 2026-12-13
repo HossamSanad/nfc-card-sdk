@@ -1,0 +1,7 @@
+[bindings.kotlin]
+package_name = "io.github.hossamsanad.cardkit.nativecore.ffi"
+cdylib_name = "cardkit_ffi"
+
+[bindings.swift]
+module_name = "CardKitFFI"
+ffi_module_name = "CardKitFFIBinary"

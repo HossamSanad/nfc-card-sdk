@@ -1,0 +1,255 @@
+public final class io/github/hossamsanad/cardkit/ApduExchange {
+	public synthetic fun <init> ([B[BJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCommand ()[B
+	public final fun getDuration-UwyO8pc ()J
+	public final fun getResponse ()[B
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/hossamsanad/cardkit/CardChannel {
+	public fun <init> (Lio/github/hossamsanad/cardkit/CardTransport;Lio/github/hossamsanad/cardkit/ExchangeListener;Lkotlin/time/TimeSource;)V
+	public synthetic fun <init> (Lio/github/hossamsanad/cardkit/CardTransport;Lio/github/hossamsanad/cardkit/ExchangeListener;Lkotlin/time/TimeSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun transmit (Lio/github/hossamsanad/cardkit/CommandApdu;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public class io/github/hossamsanad/cardkit/CardKitException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/hossamsanad/cardkit/CardRecord {
+	public fun <init> (II[B)V
+	public final fun getContent ()[B
+	public final fun getNumber ()I
+	public final fun getSfi ()I
+	public final fun getTlv ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/hossamsanad/cardkit/CardScan {
+	public fun <init> ([B[BLjava/util/List;)V
+	public final fun getAid ()[B
+	public final fun getFileControlInformation ()Ljava/util/List;
+	public final fun getRecords ()Ljava/util/List;
+	public final fun getSelectResponse ()[B
+}
+
+public final class io/github/hossamsanad/cardkit/CardScanner {
+	public static final field INSTANCE Lio/github/hossamsanad/cardkit/CardScanner;
+	public final fun scan (Lio/github/hossamsanad/cardkit/CardChannel;[BIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun scan$default (Lio/github/hossamsanad/cardkit/CardScanner;Lio/github/hossamsanad/cardkit/CardChannel;[BIILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class io/github/hossamsanad/cardkit/CardStatusException : io/github/hossamsanad/cardkit/CardKitException {
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getStatusWord-wVKegmI ()I
+}
+
+public abstract interface class io/github/hossamsanad/cardkit/CardTransport {
+	public abstract fun transceive ([BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/hossamsanad/cardkit/CommandApdu {
+	public static final field Companion Lio/github/hossamsanad/cardkit/CommandApdu$Companion;
+	public static final field MAX_NE_EXTENDED I
+	public static final field MAX_NE_SHORT I
+	public fun <init> (IIII[BLjava/lang/Integer;)V
+	public synthetic fun <init> (IIII[BLjava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun encode ()[B
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCla ()I
+	public final fun getData ()[B
+	public final fun getIns ()I
+	public final fun getNc ()I
+	public final fun getNe ()Ljava/lang/Integer;
+	public final fun getP1 ()I
+	public final fun getP2 ()I
+	public fun hashCode ()I
+	public final fun isExtended ()Z
+	public fun toString ()Ljava/lang/String;
+	public final fun withNe (Ljava/lang/Integer;)Lio/github/hossamsanad/cardkit/CommandApdu;
+}
+
+public final class io/github/hossamsanad/cardkit/CommandApdu$Companion {
+	public final fun parse ([B)Lio/github/hossamsanad/cardkit/CommandApdu;
+}
+
+public abstract interface class io/github/hossamsanad/cardkit/ExchangeListener {
+	public abstract fun onExchange (Lio/github/hossamsanad/cardkit/ApduExchange;)V
+}
+
+public final class io/github/hossamsanad/cardkit/HexKt {
+	public static final fun hexToBytes (Ljava/lang/String;)[B
+	public static final fun toHex ([BLjava/lang/String;)Ljava/lang/String;
+	public static synthetic fun toHex$default ([BLjava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class io/github/hossamsanad/cardkit/Iso7816 {
+	public static final field INSTANCE Lio/github/hossamsanad/cardkit/Iso7816;
+	public static final field INS_GET_DATA I
+	public static final field INS_GET_RESPONSE I
+	public static final field INS_READ_RECORD I
+	public static final field INS_SELECT I
+	public final fun getData-4-X__3U (II)Lio/github/hossamsanad/cardkit/CommandApdu;
+	public static synthetic fun getData-4-X__3U$default (Lio/github/hossamsanad/cardkit/Iso7816;IIILjava/lang/Object;)Lio/github/hossamsanad/cardkit/CommandApdu;
+	public final fun readRecord (II)Lio/github/hossamsanad/cardkit/CommandApdu;
+	public final fun select ([B)Lio/github/hossamsanad/cardkit/CommandApdu;
+}
+
+public final class io/github/hossamsanad/cardkit/MalformedDataException : io/github/hossamsanad/cardkit/CardKitException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getOffset ()Ljava/lang/Integer;
+}
+
+public final class io/github/hossamsanad/cardkit/ResponseApdu {
+	public fun <init> ([B)V
+	public synthetic fun <init> ([BILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()[B
+	public final fun getData ()[B
+	public final fun getStatusWord-wVKegmI ()I
+	public fun hashCode ()I
+	public final fun requireSuccess ()Lio/github/hossamsanad/cardkit/ResponseApdu;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/hossamsanad/cardkit/StatusWord {
+	public static final field Companion Lio/github/hossamsanad/cardkit/StatusWord$Companion;
+	public static final synthetic fun box-impl (I)Lio/github/hossamsanad/cardkit/StatusWord;
+	public static fun constructor-impl (I)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ILjava/lang/Object;)Z
+	public static final fun equals-impl0 (II)Z
+	public static final fun getCorrectLength-impl (I)Ljava/lang/Integer;
+	public static final fun getDescription-impl (I)Ljava/lang/String;
+	public static final fun getRemainingBytes-impl (I)Ljava/lang/Integer;
+	public static final fun getSw1-impl (I)I
+	public static final fun getSw2-impl (I)I
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public static fun hashCode-impl (I)I
+	public static final fun isSuccess-impl (I)Z
+	public static final fun isWarning-impl (I)Z
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (I)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()I
+}
+
+public final class io/github/hossamsanad/cardkit/StatusWord$Companion {
+	public final fun getCLA_NOT_SUPPORTED-wVKegmI ()I
+	public final fun getCONDITIONS_NOT_SATISFIED-wVKegmI ()I
+	public final fun getDATA_NOT_FOUND-wVKegmI ()I
+	public final fun getFILE_NOT_FOUND-wVKegmI ()I
+	public final fun getINCORRECT_P1_P2-wVKegmI ()I
+	public final fun getINS_NOT_SUPPORTED-wVKegmI ()I
+	public final fun getOK-wVKegmI ()I
+	public final fun getRECORD_NOT_FOUND-wVKegmI ()I
+	public final fun getWRONG_LENGTH-wVKegmI ()I
+}
+
+public final class io/github/hossamsanad/cardkit/Tag {
+	public static final field Companion Lio/github/hossamsanad/cardkit/Tag$Companion;
+	public static final synthetic fun box-impl (I)Lio/github/hossamsanad/cardkit/Tag;
+	public static fun constructor-impl (I)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ILjava/lang/Object;)Z
+	public static final fun equals-impl0 (II)Z
+	public static final fun getBytes-impl (I)[B
+	public static final fun getSize-impl (I)I
+	public static final fun getTagClass-impl (I)Lio/github/hossamsanad/cardkit/TagClass;
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public static fun hashCode-impl (I)I
+	public static final fun isConstructed-impl (I)Z
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (I)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()I
+}
+
+public final class io/github/hossamsanad/cardkit/Tag$Companion {
+	public final fun of-BTcu5_I (Ljava/lang/String;)I
+}
+
+public final class io/github/hossamsanad/cardkit/TagClass : java/lang/Enum {
+	public static final field APPLICATION Lio/github/hossamsanad/cardkit/TagClass;
+	public static final field CONTEXT_SPECIFIC Lio/github/hossamsanad/cardkit/TagClass;
+	public static final field PRIVATE Lio/github/hossamsanad/cardkit/TagClass;
+	public static final field UNIVERSAL Lio/github/hossamsanad/cardkit/TagClass;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hossamsanad/cardkit/TagClass;
+	public static fun values ()[Lio/github/hossamsanad/cardkit/TagClass;
+}
+
+public abstract class io/github/hossamsanad/cardkit/Tlv {
+	public static final field Companion Lio/github/hossamsanad/cardkit/Tlv$Companion;
+	public static final field DEFAULT_MAX_DEPTH I
+	public final fun encode ()[B
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun find-PbDgUAE (I)Lio/github/hossamsanad/cardkit/Tlv;
+	public abstract fun getTag-Fs2JQ1Q ()I
+	public abstract fun getValue ()[B
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/hossamsanad/cardkit/Tlv$Companion {
+	public final fun parse ([BI)Ljava/util/List;
+	public static synthetic fun parse$default (Lio/github/hossamsanad/cardkit/Tlv$Companion;[BIILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class io/github/hossamsanad/cardkit/Tlv$Constructed : io/github/hossamsanad/cardkit/Tlv {
+	public synthetic fun <init> (ILjava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getChildren ()Ljava/util/List;
+	public fun getTag-Fs2JQ1Q ()I
+	public fun getValue ()[B
+}
+
+public final class io/github/hossamsanad/cardkit/Tlv$Primitive : io/github/hossamsanad/cardkit/Tlv {
+	public synthetic fun <init> (I[BLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getTag-Fs2JQ1Q ()I
+	public fun getValue ()[B
+}
+
+public final class io/github/hossamsanad/cardkit/TlvKt {
+	public static final fun find-bvm6SwU (Ljava/util/List;I)Lio/github/hossamsanad/cardkit/Tlv;
+}
+
+public final class io/github/hossamsanad/cardkit/TransportException : io/github/hossamsanad/cardkit/CardKitException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/hossamsanad/cardkit/sim/SimulatedApplicationBuilder {
+	public final fun dataObject (Lio/github/hossamsanad/cardkit/Tlv$Primitive;)V
+	public final fun record (IILio/github/hossamsanad/cardkit/Tlv;)V
+	public final fun record (II[B)V
+}
+
+public final class io/github/hossamsanad/cardkit/sim/SimulatedCard : io/github/hossamsanad/cardkit/CardTransport {
+	public final fun getProtocol ()Lio/github/hossamsanad/cardkit/sim/SimulatedCard$Protocol;
+	public final fun reset ()V
+	public fun transceive ([BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/hossamsanad/cardkit/sim/SimulatedCard$Protocol : java/lang/Enum {
+	public static final field T0 Lio/github/hossamsanad/cardkit/sim/SimulatedCard$Protocol;
+	public static final field T1 Lio/github/hossamsanad/cardkit/sim/SimulatedCard$Protocol;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/hossamsanad/cardkit/sim/SimulatedCard$Protocol;
+	public static fun values ()[Lio/github/hossamsanad/cardkit/sim/SimulatedCard$Protocol;
+}
+
+public final class io/github/hossamsanad/cardkit/sim/SimulatedCardBuilder {
+	public final fun application (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun application$default (Lio/github/hossamsanad/cardkit/sim/SimulatedCardBuilder;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+}
+
+public abstract interface annotation class io/github/hossamsanad/cardkit/sim/SimulatedCardDsl : java/lang/annotation/Annotation {
+}
+
+public final class io/github/hossamsanad/cardkit/sim/SimulatedCardKt {
+	public static final fun simulatedCard (Lio/github/hossamsanad/cardkit/sim/SimulatedCard$Protocol;Lkotlin/jvm/functions/Function1;)Lio/github/hossamsanad/cardkit/sim/SimulatedCard;
+	public static synthetic fun simulatedCard$default (Lio/github/hossamsanad/cardkit/sim/SimulatedCard$Protocol;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/hossamsanad/cardkit/sim/SimulatedCard;
+}
+

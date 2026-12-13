@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<host-apdu-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/demo_card_description"
+    android:requireDeviceUnlock="false">
+    <aid-group
+        android:category="other"
+        android:description="@string/demo_card_description">
+        <!-- Must match DemoCard.AID. -->
+        <aid-filter android:name="F00000000101" />
+    </aid-group>
+</host-apdu-service>
