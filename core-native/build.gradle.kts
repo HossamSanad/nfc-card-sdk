@@ -31,6 +31,10 @@ val findCargo = extra["findCargo"] as () -> String
 fun Exec.cargo(vararg arguments: String) {
     val cargo = findCargo()
     environment("PATH", File(cargo).parent + File.pathSeparator + System.getenv("PATH").orEmpty())
+    // UniFFI reads the interface from the library's symbol table. On Linux, `strip = true` in
+    // the release profile removes that table, so the host library (used only for the JVM
+    // tests and to generate the bindings) is built unstripped.
+    environment("CARGO_PROFILE_RELEASE_STRIP", "false")
     commandLine(cargo, *arguments)
 }
 
