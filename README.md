@@ -168,6 +168,10 @@ Run on an Apple silicon Mac with an Android 16 emulator:
 - the Flutter plugin's integration tests on the Android emulator and on an iOS simulator;
 - the release build of the app with R8 (it builds; it has not been run).
 
+Run on GitHub Actions, on Linux and macOS runners: the CI and CodeQL workflows, including the
+Android tests on an x86_64 emulator with the verifier beside it. The Flutter integration
+tests are not part of them, and the release workflow has not run.
+
 Not verified, because it needs hardware that was not available:
 
 - **NFC on a real phone.** `NfcCardReader`, `IsoDepTransport` and `CardEmulationService`
@@ -177,8 +181,6 @@ Not verified, because it needs hardware that was not available:
   single self-signed certificate. The fallback from StrongBox is exercised; a real StrongBox
   key and a chain to a Google root are not.
 - **Core NFC.** The Swift transport compiles for iOS but has never read a card.
-- **The workflows.** Checked with `actionlint`; they have not run on GitHub. The Flutter
-  integration tests are not part of them.
 
 ## License
 
