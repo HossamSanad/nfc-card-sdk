@@ -1,8 +1,9 @@
 # nfc-card-sdk
 
 An SDK for talking to ISO/IEC 7816 smart cards over NFC and for binding a device to a
-backend with a hardware-backed key. Kotlin first, with a shared Rust decoder, a Swift
-package and a Flutter plugin.
+backend with an Android Keystore key (StrongBox when the device has one; software-backed in
+every test so far). Kotlin first, with a shared Rust decoder, a Swift package and a Flutter
+plugin.
 
 <p>
   <img src="docs/screenshots/card.png" width="250" alt="The app after reading the simulated card: its label and the decoded data objects of the answer to SELECT and of the first record">
